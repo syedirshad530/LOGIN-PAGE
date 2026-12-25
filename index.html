@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<style>
+  :root { --bg:#e6ecf5; --card:#fff; --text:#17213a; --muted:#56617a; --line:#b9c3d6; --accent:#2747c7; --on:#fff; --error:#b3261e; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101625; --card:#1a2236; --text:#eef1f8; --muted:#a7b1c8; --line:#3d4865; --accent:#8da4ff; --on:#101625; --error:#ffb4ab; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:1rem; background:var(--bg); color:var(--text); font-family:system-ui, sans-serif; }
+  main { width:100%; max-width:22rem; background:var(--card); padding:2rem; border-radius:12px; border-top:6px solid var(--accent); }
+  h1 { margin:0 0 .25rem; font-size:1.75rem; }
+  p { color:var(--muted); margin:0 0 1.5rem; }
+  label { display:block; font-weight:600; margin-bottom:.35rem; }
+  input[type=email], .password input { width:100%; padding:.7rem; font:inherit; color:var(--text); background:transparent; border:1px solid var(--line); border-radius:6px; margin-bottom:1rem; }
+  .password { position:relative; }
+  .password input { padding-right:4rem; }
+  #toggle { position:absolute; right:.4rem; top:.45rem; background:none; border:0; color:var(--accent); font:inherit; cursor:pointer; }
+  .row { display:flex; justify-content:space-between; margin-bottom:1.25rem; font-size:.9rem; }
+  .row label { font-weight:400; margin:0; }
+  a { color:var(--accent); }
+  .submit { width:100%; padding:.75rem; font:inherit; font-weight:600; background:var(--accent); color:var(--on); border:0; border-radius:6px; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #message { min-height:1.4em; margin:.75rem 0 0; text-align:center; }
+  .signup { margin:.75rem 0 0; text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Log in</h1>
+  <p>Welcome back. Enter your details.</p>
+
+  <form id="loginForm">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <div class="password">
+      <input type="password" id="password" name="password" autocomplete="current-password" minlength="8" required>
+      <button type="button" id="toggle">Show</button>
+    </div>
+
+    <div class="row">
+      <label><input type="checkbox" name="remember"> Remember me</label>
+      <a href="#">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="submit">Log in</button>
+    <p id="message" role="status"></p>
+  </form>
+
+  <p class="signup">New here? <a href="#">Create an account</a></p>
+</main>
+
+<script>
+  const password = document.getElementById('password');
+  const toggle = document.getElementById('toggle');
+
+  toggle.addEventListener('click', () => {
+    const hidden = password.type === 'password';
+    password.type = hidden ? 'text' : 'password';
+    toggle.textContent = hidden ? 'Hide' : 'Show';
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Demo only: send the data to your server here.
+    document.getElementById('message').textContent = 'Form is valid. Connect a server to log in.';
+  });
+</script>
+</body>
+</html>
